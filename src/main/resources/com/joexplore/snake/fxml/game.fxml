@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.joexplore.snake.controller.GameController"
+            styleClass="root-pane">
+
+    <!-- ══ HUD ══════════════════════════════════════════════ -->
+    <top>
+        <HBox styleClass="hud-bar" alignment="CENTER_LEFT" spacing="24">
+            <VBox alignment="CENTER">
+                <Label text="SCORE"  styleClass="hud-key"/>
+                <Label fx:id="scoreLabel" text="0" styleClass="hud-value"/>
+            </VBox>
+            <VBox alignment="CENTER">
+                <Label text="BESTZEIT" styleClass="hud-key"/>
+                <Label fx:id="highscoreLabel" text="0" styleClass="hud-value"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER">
+                <Label text="SCHWIERIGKEIT" styleClass="hud-key"/>
+                <Label fx:id="difficultyLabel" text="—" styleClass="hud-value"/>
+            </VBox>
+            <VBox alignment="CENTER">
+                <Label text="SPEED" styleClass="hud-key"/>
+                <Label fx:id="speedLabel" text="1" styleClass="hud-value"/>
+            </VBox>
+            <VBox alignment="CENTER">
+                <Label text="LÄNGE" styleClass="hud-key"/>
+                <Label fx:id="lengthLabel" text="3" styleClass="hud-value"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <!-- ══ Game Canvas + Overlays ═══════════════════════════ -->
+    <center>
+        <StackPane styleClass="game-area">
+
+            <!-- Game Canvas -->
+            <Canvas fx:id="gameCanvas" width="600" height="480"/>
+
+            <fx:include fx:id="pauseOverlay" source="pause.fxml"/>
+            <fx:include fx:id="gameOverOverlay" source="gameover.fxml"/>
+
+        </StackPane>
+    </center>
+
+</BorderPane>
+

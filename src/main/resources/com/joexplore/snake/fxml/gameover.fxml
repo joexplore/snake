@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.joexplore.snake.controller.GameOverController"
+      fx:id="root"
+      visible="false"
+      managed="false"
+      styleClass="overlay"
+      alignment="CENTER"
+      spacing="14"
+      maxWidth="300"
+      maxHeight="340">
+    <Label text="GAME OVER" styleClass="gameover-title"/>
+    <Label fx:id="finalScoreLabel" text="Score : 0" styleClass="overlay-score"/>
+    <Label fx:id="finalHighscoreLabel" text="Best  : 0" styleClass="overlay-score"/>
+    <Button text="NEUSTART" onAction="#onRestartClicked" styleClass="primary-button"/>
+    <Button text="HAUPTMENU" onAction="#onMenuClicked" styleClass="secondary-button"/>
+</VBox>
+

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.joexplore.snake.controller.MenuController"
+      styleClass="root-pane"
+      alignment="CENTER"
+      spacing="18"
+      prefWidth="720" prefHeight="600">
+
+    <fx:define>
+        <ToggleGroup fx:id="difficultyGroup"/>
+    </fx:define>
+
+    <padding><Insets top="40" bottom="40" left="40" right="40"/></padding>
+
+    <!-- Title -->
+    <Label text="&#x1F40D; SNAKE" styleClass="title-label"/>
+    <Label text="Wähle deine Schwierigkeit und starte das Spiel" styleClass="subtitle-label"/>
+
+    <Region prefHeight="10"/>
+
+    <!-- Difficulty Toggle Buttons -->
+    <HBox alignment="CENTER" spacing="12">
+        <ToggleButton fx:id="easyBtn"   text="EINFACH" toggleGroup="$difficultyGroup"
+                      styleClass="diff-button"/>
+        <ToggleButton fx:id="mediumBtn" text="MITTEL"   toggleGroup="$difficultyGroup"
+                      styleClass="diff-button" selected="true"/>
+        <ToggleButton fx:id="hardBtn"   text="SCHWER"   toggleGroup="$difficultyGroup"
+                      styleClass="diff-button"/>
+    </HBox>
+
+    <Region prefHeight="14"/>
+
+    <!-- Action Buttons -->
+    <VBox spacing="10" alignment="CENTER">
+        <Button text="&#x25B6;  SPIELEN"     onAction="#onPlay"       styleClass="primary-button"/>
+        <Button text="&#x1F3C6;  HIGHSCORES" onAction="#onHighscores" styleClass="secondary-button"/>
+        <Button text="&#x2715;  BEENDEN"     onAction="#onExit"       styleClass="secondary-button"/>
+    </VBox>
+
+    <Region prefHeight="20"/>
+
+    <!-- Highscore Panel (hidden by default) -->
+    <VBox fx:id="highscorePanel" visible="false" managed="false"
+          styleClass="overlay" alignment="CENTER" spacing="14">
+        <Label text="&#x1F3C6; HIGHSCORES" styleClass="overlay-title"/>
+        <Label fx:id="easyScoreLabel"   styleClass="overlay-score"/>
+        <Label fx:id="mediumScoreLabel" styleClass="overlay-score"/>
+        <Label fx:id="hardScoreLabel"   styleClass="overlay-score"/>
+        <Region prefHeight="6"/>
+        <Button text="&#x2190;  ZURÜCK" onAction="#onHighscoresBack" styleClass="secondary-button"/>
+    </VBox>
+
+    <!-- Controls hint -->
+    <Label text="Steuerung: WASD / Pfeiltasten  |  Pause: P / ESC" styleClass="subtitle-label"/>
+
+</VBox>
+
